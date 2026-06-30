@@ -33,21 +33,22 @@ To expand the exercise to add more components, add another operator world, expan
 
 ## Prerequisites
 
-- `cargo` 1.77
-- [`wasm-tools`](https://github.com/bytecodealliance/wasm-tools) 1.206.0
-- `wasmtime` 20.0.0 (if running with wasmtime)
+- `cargo` 1.85+
+- `wit-bindgen-cli` 0.58.0 (`cargo install wit-bindgen-cli`)
+- [`wasm-tools`](https://github.com/bytecodealliance/wasm-tools) 1.228.0+
+- `wasmtime` 30.0.0+ (if running with wasmtime)
 
 ## Building and running the example
 
 To compose a calculator component with an add operator, run the following:
 
 ```sh
-(cd calculator && cargo component build --release)
-(cd adder && cargo component build --release)
-(cd subtractor && cargo component build --release)
-(cd multiplier && cargo component build --release)
-(cd divisor && cargo component build --release)
-(cd command && cargo component build --release)
+(cd calculator && cargo component build --target wasm32-wasip2 --release)
+(cd adder && cargo component build --target wasm32-wasip2 --release)
+(cd subtractor && cargo component build --target wasm32-wasip2 --release)
+(cd multiplier && cargo component build --target wasm32-wasip2 --release)
+(cd divisor && cargo component build --target wasm32-wasip2 --release)
+(cd command && cargo component build --target wasm32-wasip2 --release)
 ```
 
 ```sh
@@ -66,14 +67,14 @@ wasm-tools component wit exponential-component.wasm
 Create the composed and the command
 
 ```sh
-wasm-tools compose calculator/target/wasm32-wasi/release/calculator.wasm -d adder/target/wasm32-wasi/release/adder.wasm -d subtractor/target/wasm32-wasi/release/subtractor.wasm -d multiplier/target/wasm32-wasi/release/multiplier.wasm -d divisor/target/wasm32-wasi/release/divisor.wasm -d exp/exponential-component.wasm -o composed.wasm
+wasm-tools compose calculator/target/wasm32-wasip2/release/calculator.wasm -d adder/target/wasm32-wasip2/release/adder.wasm -d subtractor/target/wasm32-wasip2/release/subtractor.wasm -d multiplier/target/wasm32-wasip2/release/multiplier.wasm -d divisor/target/wasm32-wasip2/release/divisor.wasm -d exp/exponential-component.wasm -o composed.wasm
 
-wasm-tools compose command/target/wasm32-wasi/release/command.wasm -d composed.wasm -o command.wasm
+wasm-tools compose command/target/wasm32-wasip2/release/command.wasm -d composed.wasm -o command.wasm
 ```
 
 ## Running with wasmtime
 
-You must have wasmtime 20.0.0 for this to work. Make sure to follow the build step above first.
+You must have wasmtime 30.0.0+ for this to work. Make sure to follow the build step above first.
 
 ```sh
 wasmtime run --wasm component-model command.wasm 1 2 add
