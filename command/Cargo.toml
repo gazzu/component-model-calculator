@@ -1,7 +1,8 @@
 [package]
 name = "command"
 version = "0.1.0"
-edition = "2021"
+edition = "2024"
+rust-version = "1.100"
 
 [package.metadata.component]
 package = "docs:calculator"
@@ -11,7 +12,6 @@ path = "../wit/calculator.wit"
 world = "app"
 
 [dependencies]
-anyhow = "1"
-clap = { version = "4.3.19", features = ["derive"] }
-wit-bindgen = "0.58.0"
-wit-bindgen-rt = "0.44.0"
+anyhow = "1.0.105"
+clap = { version = "4.6.10", features = ["derive"] }
+wit-bindgen = "0.64.1"
